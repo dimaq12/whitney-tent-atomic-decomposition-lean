@@ -1,0 +1,49 @@
+{
+  "title": "Atomic characterisation of weighted tent spaces with Whitney averages",
+  "description": "<p>Paper and Lean 4 formalisation. For the weighted tent spaces T^{p,q,r}_beta on the upper half-space with inner L^r averages over Whitney regions it is proved that every function is a sum of atoms with coefficients in l^p if p is finite and p &le; q, and that the quasi-norm is equivalent to the atomic quasi-norm if p &le; min(1,q,r). The last condition is necessary. If p &le; min(1,q,r) and q is finite, linear operators which are bounded on T^{q,q,r}_beta and uniformly bounded on atoms extend to T^{p,q,r}_beta. The atomic decomposition was recorded as not known for p &le; 1 and q different from r in a remark of Auscher, Hou, Lorist and Ros&eacute;n (arXiv:2609.29712); the paper explains that it is also accessible through the discrete characterisation and the work of Frazier and Jawerth on sequence spaces. All theorems, propositions, lemmas and corollaries of the paper are formalised in Lean 4 with Mathlib.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Serikov, Dmitry"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "tent spaces",
+    "Whitney averages",
+    "atomic decomposition",
+    "change of aperture",
+    "extrapolation",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2609.29712",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2602.20305",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1007/s00041-026-10287-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00041-017-9521-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00209-015-1570-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

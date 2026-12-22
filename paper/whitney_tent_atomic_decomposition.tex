@@ -1,0 +1,420 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Atomic characterisation of weighted tent spaces with Whitney averages},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize\raggedright Lean: #1.\par}\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\Tp}{T^{p,q,r}_\beta}
+\newcommand{\Tq}{T^{q,q,r}_\beta}
+\newcommand{\half}{\R^{1+n}_+}
+\def\avint_#1{\mathchoice
+ {\mathop{\kern .2em\vrule width .6em height .69678ex depth -.58065ex\kern -.8em\intop}\nolimits_{\kern -.4em#1}}
+ {\mathop{\kern .1em\vrule width .5em height .69678ex depth -.60387ex\kern -.6em\intop}\nolimits_{#1}}
+ {\mathop{\kern .1em\vrule width .5em height .69678ex depth -.60387ex\kern -.6em\intop}\nolimits_{#1}}
+ {\mathop{\kern .1em\vrule width .5em height .69678ex depth -.60387ex\kern -.6em\intop}\nolimits_{#1}}}
+
+\title[Tent spaces with Whitney averages]{Atomic characterisation of weighted tent spaces with Whitney averages}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 42B35; Secondary 42B30, 46A16, 46E30, 68V20}
+\keywords{tent spaces, Whitney averages, atomic decomposition, change of aperture, extrapolation}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We consider the weighted tent spaces $\Tp$ on the upper half-space, with an inner average in $L^r$ over Whitney regions. For $0<p<\infty$, $p\le q\le\infty$ and $0<r\le\infty$ every function in $\Tp$ is a sum of atoms supported in tents over balls, with coefficients controlled in $\ell^p$; the vertical functional of the atoms is bounded, and not only integrable to some power. If $p\le\min\{1,q,r\}$, the converse holds and the quasi-norm of $\Tp$ is equivalent to the atomic quasi-norm. The condition $p\le\min\{1,q,r\}$ is necessary: if it fails, sums of $N$ atoms do not have quasi-norm $O(N^{1/p})$. If $p\le\min\{1,q,r\}$ and $q<\infty$, a linear operator which is bounded on $\Tq$ and uniformly bounded on atoms extends to $\Tp$. Auscher, Hou, Lorist and Ros\'en remarked that the atomic decomposition was not known to them for $p\le1$ except when $q=r\ge p$. We point out that for $p\le1$ and $p\le q$ the decomposition can also be derived from the discrete characterisation of these spaces and the atomic decomposition of sequence spaces by Frazier and Jawerth. The proof given here is direct and self-contained, and all theorems of the paper are verified in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The spaces}
+Fix $n\ge1$ and $m>0$. For $(t,x)\in\half=(0,\infty)\times\R^n$ let
+\[
+W(t,x)=(2^{-m}t,t)\times B(x,t^{1/m}),\qquad W_rf(t,x)=\Bigl(\avint_{W(t,x)}\abs{f}^r\Bigr)^{1/r},
+\]
+with the essential supremum if $r=\infty$. For $0<p<\infty$, $0<q,r\le\infty$ and $\beta\in\R$ the space $\Tp$ consists of all measurable $f$ on $\half$ such that
+\[
+\norm f_{\Tp}=\norm{\cA f}_{L^p(\R^n)}<\infty,\qquad
+\cA f(x)=\cA_{q,r,\beta}f(x)=\Bigl(\int_0^\infty\bigl(t^{-\beta}W_rf(t,x)\bigr)^q\,dt\Bigr)^{1/q},
+\]
+with the usual change for $q=\infty$. This is the definition of Auscher, Hou, Lorist and Ros\'en \cite[Section~4.1]{AHLR26}, who take $m\ge1$, and follows Auscher, Bechtel and Haardt \cite{ABH26} and Haardt \cite{Haa26}. Tent spaces were introduced by Coifman, Meyer and Stein \cite{CMS85}; tent spaces with Whitney averages were studied by Hyt\"onen and Ros\'en \cite{HR13} and, in general, by Huang \cite{Hua16}. For $q=r$ one recovers, with equivalent quasi-norms, the weighted tent spaces without averages.
+
+\subsection*{The question}
+For $q=r$ and $p\le\min\{1,q\}$ the atomic decomposition is well known: see \cite{CMS85}, Russ \cite{Rus07} for spaces of homogeneous type, and Amenta \cite[Theorem~1.6 and Proposition~1.10 of the arXiv version]{Ame18} for the weighted spaces with $q\in[p,\infty]$. In \cite[Remark~6.16]{AHLR26}, where a conjecture on the boundedness of the Lions operators $\mathcal R^A_{1/2}, \mathcal R^A_0$ is discussed, the authors write that they do not know the atomic decomposition of $\Tp$ for $p\le1$ unless $q=r\ge p$. Multiplying $f$ by indicators of differences of tents cuts Whitney regions when $q\ne r$, so the inner averages are not additive. This difficulty disappears if one distributes whole dyadic Whitney boxes.
+
+\subsection*{Results}
+For a ball $B=B(c,\rho)$ let $T(B)=\{(t,y)\in\half:B(y,t^{1/m})\subseteq B\}$ be the tent over $B$.
+
+\begin{definition}\label{def:atom}
+Let $0<p<\infty$ and $0<q,r,s\le\infty$. A measurable function $a$ on $\half$ is an \emph{$s$-atom} of $\Tp$ if there is a ball $B$ such that $a=0$ almost everywhere outside $T(B)$ and
+\[
+\norm{\cA a}_{L^s(\R^n)}\le\abs B^{1/s-1/p}.
+\]
+\end{definition}
+\leannote{\lean{IsAtom}, \lean{tent}, \lean{tentNormOf}, \lean{MemTent}}
+
+If $s\ge p$, then $\norm a_{\Tp}\le3^{n(1/p-1/s)}$ for every $s$-atom, and an $\infty$-atom is up to a constant factor an $s$-atom for every $s$ (Lemma~\ref{lem:atoms}). For $q=r=s<\infty$, Fubini's theorem shows that the size condition is equivalent, up to constants, to the condition $(\int\abs{t^{-\beta}a}^q\,dt\,dy)^{1/q}\le\abs B^{1/q-1/p}$ of the classical theory. The functions may take values in a normed space $E$ over $\R$ or $\mathbb C$.
+
+\begin{theorem}[Decomposition]\label{thm:dec}
+Let $0<p<\infty$, $p\le q\le\infty$, $0<r\le\infty$, $\beta\in\R$. There is a constant $C$ such that every $f\in\Tp$ has a representation
+\[
+f=\sum_{i=1}^\infty\lambda_ia_i\quad\text{almost everywhere},\qquad\Bigl(\sum_i\abs{\lambda_i}^p\Bigr)^{1/p}\le C\norm f_{\Tp},
+\]
+with $\infty$-atoms $a_i$. At every point at most one term of the series is different from zero. If in addition $q<\infty$ and $f\in\Tq$, the series converges to $f$ unconditionally in $\Tq$.
+\end{theorem}
+\leannote{\lean{atomic_decomposition}, \lean{atomic_decomposition_seq}}
+
+\begin{theorem}[Characterisation]\label{thm:char}
+Let $0<p\le\min\{1,q,r\}$, $q,r\le\infty$, $p\le s\le\infty$ and $\beta\in\R$. If $a_i$ are $s$-atoms and $\sum_i\abs{\lambda_i}^p<\infty$, and if $\sum_i\lambda_ia_i$ converges to $f$ almost everywhere, then $f\in\Tp$, the partial sums converge to $f$ unconditionally in $\Tp$, and
+\[
+\norm f_{\Tp}\le3^{n(1/p-1/s)}\Bigl(\sum_i\abs{\lambda_i}^p\Bigr)^{1/p}
+\]
+(the factor $3$ can be replaced by $2$). Consequently a measurable function belongs to $\Tp$ if and only if it has such a representation, and
+\[
+\norm f_{\Tp}\eqsim\inf\Bigl(\sum_i\abs{\lambda_i}^p\Bigr)^{1/p},
+\]
+the infimum being taken over all representations of $f$ by $s$-atoms.
+\end{theorem}
+\leannote{\lean{synthesis}, \lean{synthesis_memTent}, \lean{synthesis_tendsto}, \lean{atomicNorm}, \lean{tentNorm_equiv_atomicNorm}, \lean{memTent_iff_atomic}}
+
+\begin{theorem}[Necessity]\label{thm:nec}
+Let $0<p<\infty$, $0<q,r\le\infty$, $p\le s\le\infty$, $\beta\in\R$. There is a constant $C$ such that
+\[
+\Bigl\|\sum_{i=1}^Na_i\Bigr\|_{\Tp}\le C\,N^{1/p}
+\]
+for all $N$ and all $s$-atoms $a_1,\dots,a_N$ if and only if $p\le\min\{1,q,r\}$.
+\end{theorem}
+\leannote{\lean{FiniteSynthesis}, \lean{finiteSynthesis_iff}}
+
+Theorem~\ref{thm:nec} is stated and formalised for scalar-valued functions; for $E\neq\{0\}$ it follows by multiplying the examples by a fixed unit vector. Thus the characterisation cannot hold for $p\le1$ if $q<p$ or $r<p$. The condition $q\ge p$ in the case $q=r$ known before is the diagonal case of the condition $\min\{q,r\}\ge p$.
+
+\begin{theorem}[Extrapolation]\label{thm:ext}
+Let $0<p\le q<\infty$, $0<r\le\infty$, $\beta\in\R$.
+\begin{enumerate}[label=(\roman*)]
+\item There is a constant $C$ with the following property. Let $\Phi$ be a function on $\Tq$ with values in $[0,\infty]$ such that $\Phi(f+g)^p\le\Phi(f)^p+\Phi(g)^p$, $\Phi(cf)\le\abs c\,\Phi(f)$ and $\Phi(f)\le K\norm f_{\Tq}$ for some $K<\infty$. If $\Phi(a)\le M$ for all $\infty$-atoms $a$ of $\Tp$, then $\Phi(f)\le CM\norm f_{\Tp}$ for all $f\in\Tp\cap\Tq$.
+\item Let moreover $p\le\min\{1,r\}$, and let $Y$ be a complete $p$-normed space. If $T:\Tq\to Y$ is linear and bounded, and $\norm{Ta}_Y\le M$ for all $\infty$-atoms $a$ of $\Tp$, then there is exactly one bounded linear operator from $\Tp$ to $Y$ which agrees with $T$ on $\Tp\cap\Tq$, and its norm is at most $CM$.
+\end{enumerate}
+\end{theorem}
+\leannote{\lean{extrapolation_from_atoms}, \lean{extension_from_atoms}}
+
+The constant does not depend on $K$, but the boundedness on $\Tq$ is a hypothesis which is used in the proof: it is what allows one to pass from finite sums to the series. For the Hardy space $H^1$ it is known that uniform boundedness on a class of atoms alone does not suffice in general; see Bownik \cite{Bow05}.
+
+\subsection*{Relation to earlier work}
+For $p\le1$ and $p\le q$ the decomposition can be obtained by combining known results. By \cite[Proposition~4.2]{AHLR26}, which generalises results of Haardt \cite{Haa26}, $\norm f_{\Tp}$ is equivalent to the quasi-norm of the sequence of averages of $f$ over dyadic Whitney boxes in a Triebel--Lizorkin sequence space. Haardt \cite{Haa26} uses this to transfer other results of Frazier and Jawerth to tent spaces. For these sequence spaces Frazier and Jawerth \cite[Theorem~7.2]{FJ90} proved an atomic decomposition with $\infty$-atoms if $0<p\le1$ and $p\le q\le\infty$. A decomposition of the sequence of averages gives a decomposition of $f$, because the averages over a box are either kept or replaced by zero. We have not found this consequence in the literature. Asami \cite{Asa18} also gives a decomposition for sequence spaces with $q<p$, in which the $\ell^p$-condition is replaced by a condition on $\norm{(\sum_j\abs{\lambda_j}^u\1_{Q_j})^{1/u}}_{L^p}$ with $u\le\min\{1,q\}$; by Theorem~\ref{thm:nec} some change of this kind is unavoidable.
+
+The proof given here does not use the Fefferman--Stein vector-valued maximal inequality or the discretisation theorems from the literature. The atoms are defined by the continuous functional $\cA$ and are supported in tents over balls, with the bound $s=\infty$. We also show that $p\le\min\{1,q,r\}$ is necessary; the condition $p\le r$ has no counterpart for sequence spaces. In addition, we establish the extrapolation theorem in this scale and provide a complete formal verification. The conjecture on the Lions operators $\mathcal R^A_{1/2}, \mathcal R^A_0$ in \cite[Remark~6.16]{AHLR26} is not addressed, and neither is the duality theory, for which we refer to \cite{Hua16,Haa26}.
+
+\subsection*{Conventions}
+A constant $C$ may depend on $n,m,\beta,p,q,r,s$ and may change from line to line; it never depends on functions. We put $1/\infty=0$. Euclidean balls are open. The Lean names at the end of statements refer to the accompanying library, described in Section~\ref{sec:lean}.
+
+\section{Dyadic cubes and Whitney boxes}\label{sec:dyadic}
+
+Let $\cD$ be the set of dyadic cubes $Q=2^j(z+[0,1)^n)$, $j\in\Z$, $z\in\Z^n$, of all generations; $\ell(Q)=2^j$ is the side and $c_Q=2^jz$ the lower corner. Two dyadic cubes are either disjoint or one of them contains the other. For $K\ge0$ put
+\[
+KQ^\ast=\{x:\abs{x_i-(c_Q)_i}\le K\ell(Q)\text{ for all }i\},\qquad \abs{KQ^\ast}=(2K)^n\abs Q .
+\]
+The Whitney boxes
+\[
+W_Q=(2^{-m}\ell(Q)^m,\ell(Q)^m]\times Q,\qquad Q\in\cD,
+\]
+form a partition of $\half$. (In \cite{AHLR26} the intervals are open; the difference is a null set.) For measurable $f$ let
+\begin{equation}\label{eq:coef}
+u_Q(f)=\ell(Q)^{m/q-m\beta}\Bigl(\avint_{W_Q}\abs f^r\Bigr)^{1/r}.
+\end{equation}
+\leannote{\lean{Cube}, \lean{side}, \lean{carrier}, \lean{near}, \lean{carrier_subset}, \lean{volume_near}, \lean{whitneyBox}, \lean{whitneyBox_unique}, \lean{exists_mem_whitneyBox}, \lean{coef}}
+
+For a family of sets $E_Q$ and numbers $u=(u_Q)$ in $[0,\infty]$ we write
+\[
+S_Eu(x)=\Bigl(\sum_{Q}(u_Q\1_{E_Q}(x))^q\Bigr)^{1/q},\qquad S_Ku=S_{E}u\ \text{ with }E_Q=KQ^\ast ,
+\]
+and $\sup_Qu_Q\1_{E_Q}$ if $q=\infty$. The following elementary fact is used several times: if $0<u\le q$ and $H^u\le\sum_iG_i^u$ pointwise, for countably many nonnegative measurable functions, then $\norm H_{L^q}^u\le\sum_i\norm{G_i}_{L^q}^u$, on every measure space. Indeed $\norm H_{L^q}^u=\norm{H^u}_{L^{q/u}}$, and $q/u\ge1$.
+\leannote{\lean{nrm}, \lean{nrm_eq_eLpNorm}, \lean{nrm_rpow_le_tsum}, \lean{sq}}
+
+\subsection*{Stopping classes}
+Let $(\mathcal F_k)_{k\in\Z}$ be families of dyadic cubes with $\mathcal F_{k+1}\subseteq\mathcal F_k$, such that the sides of the cubes in each $\mathcal F_k$ are bounded. Then every cube in $\mathcal F_k$ is contained in a maximal cube of $\mathcal F_k$, and the maximal cubes are pairwise disjoint. For a maximal cube $J$ of $\mathcal F_k$ let $\cC_{k,J}$ be the set of all $Q\in\mathcal F_k\setminus\mathcal F_{k+1}$ with $Q\subseteq J$. The classes $\cC_{k,J}$ are pairwise disjoint, and they contain every cube which belongs to some, but not to all $\mathcal F_k$.
+
+\begin{lemma}\label{lem:packing}
+Let $V\ge0$ be measurable, $0<p<\infty$ and $D<\infty$, and suppose that $\abs J\le D\abs{J\cap\{V>2^k\}}$ for all $J\in\mathcal F_k$, $k\in\Z$. Then
+\[
+\sum_k\sum_{J}2^{kp}\abs J\le\frac{D}{1-2^{-p}}\int V^p ,
+\]
+where the inner sum is over the maximal cubes of $\mathcal F_k$.
+\end{lemma}
+\begin{proof}
+Since the maximal cubes are disjoint, the inner sum is at most $D\,2^{kp}\abs{\{V>2^k\}}$. Moreover $\sum_{k:2^k<v}2^{kp}\le v^p/(1-2^{-p})$ for every $v\in[0,\infty]$. Integrate this inequality with $v=V(x)$.
+\end{proof}
+\leannote{\lean{maxl}, \lean{exists_maxl}, \lean{cls}, \lean{exists_cls}, \lean{cls_unique}, \lean{layer_sum}, \lean{sum_cls_le}}
+
+If $\int V^p<\infty$, then $\abs{\{V>2^k\}}\le2^{-kp}\int V^p$ is finite and tends to $0$ for $k\to\infty$. Hence, under the hypothesis of the lemma, the sides of the cubes in $\mathcal F_k$ are bounded (here $n\ge1$ is used), and no cube belongs to all $\mathcal F_k$.
+\leannote{\lean{level_volume_ne_top}, \lean{exists_level_volume_lt}, \lean{bdd_of_volume_le}}
+
+\section{Change of aperture}
+
+\begin{proposition}\label{prop:aperture}
+Let $0<p<\infty$, $p\le q\le\infty$, $K\ge0$ and $0<A<\infty$. There is a constant $C$ such that
+\[
+\norm{S_Ku}_{L^p}\le C\norm{S_Eu}_{L^p}
+\]
+for all $u$ and all measurable sets $E_Q\subseteq Q$ with $\abs Q\le A\abs{E_Q}$.
+\end{proposition}
+\begin{proof}
+Let $B=S_Eu$; we may assume $\int B^p<\infty$. Put $O_k=\{B>2^k\}$ and
+\[
+\mathcal F_k=\{Q\in\cD:\abs Q<2A\abs{Q\cap O_k}\}.
+\]
+If $u_Q>2^k$, then $E_Q\subseteq O_k$, so $\abs Q\le A\abs{Q\cap O_k}$ and $Q\in\mathcal F_k$. By the remarks above every $Q$ with $u_Q\ne0$ belongs to exactly one class $\cC_{k,J}$. Let $h_{k,J}=S_K(u\1_{\cC_{k,J}})$. The elementary fact, applied to the counting measure on $\cD$, gives $(S_Ku)^p\le\sum_{k,J}h_{k,J}^p$.
+
+We claim that
+\begin{equation}\label{eq:classLq}
+\norm{h_{k,J}}_{L^q}\le C2^k\abs J^{1/q}.
+\end{equation}
+Let $Q\in\cC_{k,J}$. Since $Q\notin\mathcal F_{k+1}$, we have $2A\abs{E_Q\cap O_{k+1}}\le\abs Q\le A\abs{E_Q}$, so at most half of $E_Q$ lies in $O_{k+1}$ and $\abs{E_Q}\le2\abs{E_Q\setminus O_{k+1}}$. For $q<\infty$ it follows that
+\begin{align*}
+\int h_{k,J}^q&=\sum_{Q\in\cC_{k,J}}u_Q^q\abs{KQ^\ast}\le2A(2K)^n\sum_{Q\in\cC_{k,J}}u_Q^q\abs{E_Q\setminus O_{k+1}}\\
+&\le2A(2K)^n\int_{J\setminus O_{k+1}}B^q\le2A(2K)^n2^{(k+1)q}\abs J .
+\end{align*}
+For $q=\infty$ there is a point $y\in E_Q\setminus O_{k+1}$, and $u_Q\le B(y)\le2^{k+1}$. This proves the claim.
+
+The function $h_{k,J}$ vanishes outside $(K+1)J^\ast$. By H\"older's inequality and \eqref{eq:classLq}, $\int h_{k,J}^p\le C2^{kp}\abs J$. Summation and Lemma~\ref{lem:packing} with $D=2A$ complete the proof.
+\end{proof}
+\leannote{\lean{densityFam}, \lean{volume_le_two_mul_diff}, \lean{nrm_cls_le}, \lean{near_subset_near}, \lean{aperture_change}}
+
+The statement is a variant of \cite[Proposition~2.7]{FJ90} (see also \cite{Haa26}), where it holds without the restriction $p\le q$; the standard approach relies on the Fefferman--Stein vector-valued maximal inequality. The point is that one integrates over $J\setminus O_{k+1}$, where $B\le2^{k+1}$.
+
+\section{Comparison with the continuous functional}
+
+\begin{proposition}\label{prop:comparison}
+Let $0<q,r\le\infty$ and $\beta\in\R$. There is a constant $C$ such that the following holds for all functions $f$.
+\begin{enumerate}[label=(\roman*)]
+\item $\cA f(x)\le C\,S_5(u(f))(x)$ for all $x\in\R^n$.
+\item For every $Q\in\cD$ there is a dyadic cube $E_Q\subseteq Q$ with side $2^{-n}\ell(Q)$ such that $S_E(u(f))(x)\le C\,\cA f(x)$ for all $x\in\R^n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We use a simple observation: if a set $S$ is covered by $P_1,\dots,P_N$ and $\abs{P_i}\le D\abs S$, then for some $i$
+\begin{equation}\label{eq:cover}
+\Bigl(\avint_S\abs f^r\Bigr)^{1/r}\le(DN)^{1/r}\Bigl(\avint_{P_i}\abs f^r\Bigr)^{1/r}.
+\end{equation}
+
+(i) Let $2^{(j-1)m}<t\le2^{jm}$. The Whitney region $W(t,x)$ is covered by boxes $W_Q$ with $\ell(Q)\in\{2^{j-1},2^j\}$ and $x\in5Q^\ast$; their number is bounded by a constant and their measures are at most $C\abs{W(t,x)}$. By \eqref{eq:cover} there is such a $Q$ with
+\begin{equation}\label{eq:upper}
+t^{-\beta}W_rf(t,x)\le C\,\ell(Q)^{-m\beta}\Bigl(\avint_{W_Q}\abs f^r\Bigr)^{1/r}=C\,\ell(Q)^{-m/q}u_Q(f).
+\end{equation}
+For $q=\infty$ this is the assertion. For $q<\infty$ the integral of $(t^{-\beta}W_rf)^q$ over $(2^{(j-1)m},2^{jm}]$ is at most $C\sum u_Q(f)^q$, the sum over the cubes with these two sides and with $x\in5Q^\ast$. Sum over $j$.
+
+(ii) Let $\theta=2^{-m/2}$ and $\tau=\ell(Q)^m$. Divide $W_Q$ into the pieces $P=I\times Q'$, where $I$ is $(\theta^2\tau,\theta\tau]$ or $(\theta\tau,\tau]$ and $Q'$ runs over the dyadic subcubes of $Q$ with side $2^{-n}\ell(Q)$. By \eqref{eq:cover} the average over one of the pieces $P=I\times Q'$ controls the average over $W_Q$. Let $E_Q=Q'$. Put $I'=(\theta\tau,\tau)$ in the first and $I'=(\tau,\theta^{-1}\tau)$ in the second case. If $x\in Q'$ and $t\in I'$, then $P\subseteq W(t,x)$: the condition on the times is clear, and for $y\in Q'$ we have
+\[
+\abs{x-y}\le\sqrt n\,2^{-n}\ell(Q)\le2^{-1/2}\ell(Q)=(\theta\tau)^{1/m}<t^{1/m}.
+\]
+Since $\abs{W(t,x)}\le C\abs P$, we get $\ell(Q)^{-m\beta}(\avint_{W_Q}\abs f^r)^{1/r}\le Ct^{-\beta}W_rf(t,x)$ for $t\in I'$, and therefore
+\[
+u_Q(f)\le C\norm{t^{-\beta}W_rf(t,x)}_{L^q((\theta\tau,\theta^{-1}\tau),dt)}\qquad(x\in E_Q).
+\]
+For cubes of different generations the intervals $(\theta\tau,\theta^{-1}\tau)$ are disjoint, and for each generation at most one cube contains $x$. This gives the assertion.
+\end{proof}
+\leannote{\lean{exists_avg_le}, \lean{exists_weighted_le}, \lean{exists_lusin_le}, \lean{exists_coef_le}, \lean{exists_sq_le}}
+
+\begin{corollary}\label{cor:discrete}
+Let $0<p<\infty$, $p\le q\le\infty$, $0<r\le\infty$ and $K\ge0$. Then $\norm{S_K(u(f))}_{L^p}\le C\norm f_{\Tp}$, and
+\[
+\norm f_{\Tp}\eqsim\Bigl\|\Bigl(\sum_{Q\in\cD}\ell(Q)^{m-m\beta q}\Bigl(\avint_{W_Q}\abs f^r\Bigr)^{q/r}\1_Q\Bigr)^{1/q}\Bigr\|_{L^p},
+\]
+with the usual changes if $q=\infty$ or $r=\infty$.
+\end{corollary}
+\begin{proof}
+Combine Proposition~\ref{prop:comparison} with Proposition~\ref{prop:aperture}, first for the sets $E_Q$ in (ii) and then for $E_Q=Q$.
+\end{proof}
+\leannote{\lean{exists_dyadic_le_tentNorm}, \lean{tentNorm_equiv_dyadic}}
+
+This is \cite[Proposition~4.2]{AHLR26} in the range $p\le q$; there it is stated for all $p,q,r$.
+
+\section{Atoms and synthesis}
+
+\begin{lemma}\label{lem:atoms}
+Let $f$ vanish almost everywhere outside $T(B)$, $B=B(c,\rho)$. Then $\cA f=0$ outside $B(c,3\rho)$. Consequently, if $0<p\le s\le\infty$, then $\norm a_{\Tp}\le3^{n(1/p-1/s)}$ for every $s$-atom $a$; and if $a$ is an $\infty$-atom, then $3^{-n/s}a$ is an $s$-atom for every $s\in(0,\infty]$.
+\end{lemma}
+\begin{proof}
+Let $(\sigma,y)\in T(B)\cap W(t,x)$. Then $B(y,\sigma^{1/m})\subseteq B$, so $\sigma^{1/m}\le\rho$ and $\abs{y-c}<\rho$; and $2^{-m}t<\sigma$ gives $\abs{x-y}<t^{1/m}<2\sigma^{1/m}\le2\rho$. Hence $\abs{x-c}<3\rho$ (the factor $3$ can be replaced by $2$, since $\abs{y-c}+\sigma^{1/m}\le\rho$). The other statements follow from H\"older's inequality on $B(c,3\rho)$, whose measure is $3^n\abs B$.
+\end{proof}
+\leannote{\lean{lusin_eq_zero}, \lean{IsAtom.tentNorm_le}, \lean{IsAtom.of_top}}
+
+\begin{proof}[Proof of the first part of Theorem~\ref{thm:char}]
+Let $f=\sum\lambda_ia_i$ almost everywhere. Since $p\le1$, we have $\abs f^p\le\sum_i\abs{\lambda_ia_i}^p$ almost everywhere. We apply the elementary fact of Section~\ref{sec:dyadic} three times: to the averages over $W(t,x)$, where $p\le r$ is needed; to the integration in $t$, where $p\le q$ is needed; and to $L^p(\R^n)$. This gives
+\begin{equation}\label{eq:ptriangle}
+\norm f_{\Tp}^p\le\sum_i\abs{\lambda_i}^p\norm{a_i}_{\Tp}^p ,
+\end{equation}
+and the estimate follows from Lemma~\ref{lem:atoms}. Inequality~\eqref{eq:ptriangle} is the $p$-convexity of $\Tp$ for $p\le\min\{q,r\}$, see \cite[(4.2)]{AHLR26}; Theorem~\ref{thm:nec} shows that this range cannot be enlarged for sums of atoms. The same estimate for $f-\sum_{i\in F}\lambda_ia_i$, $F$ finite, shows the convergence in $\Tp$.
+\end{proof}
+\leannote{\lean{tentNorm_rpow_le_tsum}, \lean{synthesis}, \lean{synthesis_tendsto}}
+
+The measurability in $x$ and in $(t,x)$ of the functions involved is part of the formal proof. For $r=\infty$ or $q=\infty$ it follows from the fact that $\{b:\operatorname{ess\,sup}_\alpha F(b,\alpha)>c\}$ is the set of all $b$ for which $\{\alpha:F(b,\alpha)>c\}$ has positive measure.
+\leannote{\lean{measurable_nrm}, \lean{measurable_lusin}}
+
+\section{The decomposition}
+
+\begin{lemma}\label{lem:chain}
+Let $u=(u_Q)$ be nonnegative, $K\ge0$, $V=S_{2K+1}u$ and $\mathcal F_k=\{Q\in\cD:Q\subseteq\{V>2^k\}\}$. Then $S_K(u\1_{\cC_{k,J}})(x)\le2^{k+1}$ for every class $\cC_{k,J}$ and every $x\in\R^n$.
+\end{lemma}
+\begin{proof}
+It suffices to consider a finite nonempty subset $\cC'$ of $\{Q\in\cC_{k,J}:x\in KQ^\ast\}$. Let $Q_0$ be a cube in $\cC'$ with the smallest side. Since $Q_0\notin\mathcal F_{k+1}$, there is a point $y\in Q_0$ with $V(y)\le2^{k+1}$. For $Q\in\cC'$ and every coordinate $i$,
+\[
+\abs{y_i-(c_Q)_i}\le\abs{y_i-(c_{Q_0})_i}+\abs{(c_{Q_0})_i-x_i}+\abs{x_i-(c_Q)_i}\le(1+K)\ell(Q_0)+K\ell(Q)\le(2K+1)\ell(Q),
+\]
+that is, $y\in(2K+1)Q^\ast$. Hence $(\sum_{Q\in\cC'}u_Q^q)^{1/q}\le V(y)\le2^{k+1}$, with the supremum if $q=\infty$.
+\end{proof}
+\leannote{\lean{levelFam}, \lean{sq_cls_le}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dec}]
+Let $f\in\Tp$, $u=u(f)$ and $V=S_{11}u$. By Corollary~\ref{cor:discrete}, $\int V^p\le C\norm f_{\Tp}^p<\infty$. Let $\mathcal F_k$ be as in Lemma~\ref{lem:chain} with $K=5$. The hypothesis of Lemma~\ref{lem:packing} holds with $D=1$. If $u_Q\ne0$, then $V\ge u_Q$ on $Q$, so $Q\in\mathcal F_k$ if $2^k<u_Q$. Thus every $Q$ with $u_Q\neq0$ belongs to exactly one class. If $u_Q=0$, then $f=0$ almost everywhere on $W_Q$. Therefore
+\[
+f=\sum_{k,J}g_{k,J}\quad\text{almost everywhere},\qquad g_{k,J}=f\,\1_{\bigcup\{W_Q:Q\in\cC_{k,J}\}} ,
+\]
+and at every point at most one term is different from zero.
+
+Since the boxes are not cut, $u_Q(g_{k,J})$ is $u_Q$ if $Q\in\cC_{k,J}$ and $0$ otherwise. By Proposition~\ref{prop:comparison}(i) and Lemma~\ref{lem:chain},
+\[
+\cA g_{k,J}(x)\le C\,S_5(u\1_{\cC_{k,J}})(x)\le C2^{k+1}\qquad(x\in\R^n).
+\]
+If $Q\subseteq J$ and $(t,y)\in W_Q$, then $t^{1/m}\le\ell(J)$ and $\abs{y-c_J}\le n\,\ell(J)$. Hence $g_{k,J}$ vanishes outside $T(B_J)$ for the ball $B_J=B(c_J,(n+1)\ell(J))$, whose measure is a constant multiple of $\abs J$. With
+\[
+\lambda_{k,J}=C2^{k+1}\abs{B_J}^{1/p},\qquad a_{k,J}=\lambda_{k,J}^{-1}g_{k,J}
+\]
+the functions $a_{k,J}$ are $\infty$-atoms, and Lemma~\ref{lem:packing} yields
+\[
+\sum_{k,J}\lambda_{k,J}^p\le C\sum_{k,J}2^{kp}\abs J\le C\int V^p\le C\norm f_{\Tp}^p .
+\]
+
+Finally let $q<\infty$ and $f\in\Tq$. By Corollary~\ref{cor:discrete} for $p=q$ and Fubini's theorem, $\norm h_{\Tq}^q\eqsim\sum_Qu_Q(h)^q\abs Q$ for all $h$. For $h=f-\sum_{(k,J)\in F}g_{k,J}$ with a finite set $F$, the sum on the right is $\sum_{(k,J)\notin F}\sum_{Q\in\cC_{k,J}}u_Q(f)^q\abs Q$, the remainder of a convergent series.
+\end{proof}
+\leannote{\lean{whitneyBox_subset_tent}, \lean{ae_eq_zero_of_coef}, \lean{nrm_sq_rpow}, \lean{atomic_decomposition}}
+
+The second part of Theorem~\ref{thm:char} follows from Theorem~\ref{thm:dec} and Lemma~\ref{lem:atoms}.
+
+\section{Necessity of the conditions}
+
+Let $Q_0=[0,1)^n$. For $j\le0$ let $L_j=(2^{(j-1)m},2^{jm}]\times Q_0$; this is the union of the boxes $W_Q$ with $Q\subseteq Q_0$ and $\ell(Q)=2^j$.
+
+\begin{lemma}\label{lem:layer}
+There is $\kappa>0$ such that $\kappa g$ is an $s$-atom for every $j\le0$ and every measurable $g\ge0$ which vanishes outside $L_j$ and satisfies $u_Q(g)\le1$ for all $Q$. Moreover, $u_{Q_0}(f)\le C\norm f_{\Tp}$ for all $f$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:upper}, $t^{-\beta}W_rg(t,x)\le C2^{-jm/q}$, and this function vanishes if $t>2^{(j+1)m}$. Hence $\cA g\le C$. The support of $g$ lies in the tent over $B(0,n+1)$. The first statement now follows from Lemma~\ref{lem:atoms}. By Proposition~\ref{prop:comparison}(ii), $u_{Q_0}(f)\le C\cA f$ on a set of measure $2^{-n^2}$, which gives the second.
+\end{proof}
+\leannote{\lean{exists_lusin_le_of_layer}, \lean{exists_layer_atom}, \lean{exists_coef_unit_le}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nec}]
+Sufficiency is contained in Theorem~\ref{thm:char}. Assume that the estimate holds with a constant $C$.
+
+\emph{$p\le1$.} Let $g=\1_{L_0}$. Then $u_{Q_0}(g)=1$ and $u_Q(g)=0$ for the other cubes. Take $N$ copies of the atom $\kappa g$. Since $0<\norm g_{\Tp}<\infty$, we get $N\le CN^{1/p}$ for all $N$.
+
+\emph{$p\le q$.} Suppose $q<p$; in particular $q<\infty$. For $0\le i<N$ let $g_i=2^{-im(\beta-1/q)}\1_{L_{-i}}$. Then $u_Q(g_i)=1$ if $Q\subseteq Q_0$ and $\ell(Q)=2^{-i}$, and $u_Q(g_i)=0$ otherwise. Let $f=\sum_{i<N}g_i$. With the sets $E_Q$ from Proposition~\ref{prop:comparison}(ii), for which $\abs{E_Q}=2^{-n^2}\abs Q$, we have
+\[
+2^{-n^2}N=\sum_{i<N}\ \sum_{Q\subseteq Q_0,\,\ell(Q)=2^{-i}}\abs{E_Q}\le\int_{Q_0}(S_Eu(f))^q\le C\int_{Q_0}(\cA f)^q\le C\norm f_{\Tp}^q ,
+\]
+where the last step is H\"older's inequality on $Q_0$. As the functions $\kappa g_i$ are atoms, $N^{1/q}\le CN^{1/p}$ for all $N$, which contradicts $q<p$.
+
+\emph{$p\le r$.} Suppose $r<\infty$. Divide $(2^{-m},1]$ into $N$ intervals $I_i$ of equal length, and let $g_i=N^{1/r}\1_{I_i\times Q_0}$. Then $u_{Q_0}(g_i)=1$ and $u_Q(g_i)=0$ for the other cubes, so that the functions $\kappa g_i$ are atoms. Their sum is $\kappa N^{1/r}\1_{L_0}$. By Lemma~\ref{lem:layer}, $N^{1/r}\le C\norm{\sum_ig_i}_{\Tp}\le CN^{1/p}$ for all $N$, and hence $p\le r$.
+\end{proof}
+\leannote{\lean{FiniteSynthesis.le_one}, \lean{FiniteSynthesis.le_q}, \lean{FiniteSynthesis.le_r}}
+
+\begin{remark}
+If $r<p\le\min\{1,q\}$, Theorem~\ref{thm:dec} still applies, and the special decomposition constructed there still satisfies $\norm f_{\Tp}\eqsim(\sum_i\abs{\lambda_i}^p)^{1/p}$, since in it every dyadic Whitney box meets the support of at most one atom. What fails is the estimate for arbitrary series of atoms.
+\end{remark}
+
+\section{Extrapolation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}]
+(i) Let $f\in\Tp\cap\Tq$ and let $f=\sum\lambda_ia_i$ be the decomposition of Theorem~\ref{thm:dec}. By Lemma~\ref{lem:atoms}, and H\"older's inequality, $\infty$-atoms belong to $\Tq$. For every finite set $F$ of indices
+\[
+\Phi(f)^p\le K^p\Bigl\|f-\sum_{i\in F}\lambda_ia_i\Bigr\|_{\Tq}^p+M^p\sum_{i\in F}\abs{\lambda_i}^p .
+\]
+The first term tends to zero, and $\Phi(f)^p\le M^p\sum_i\abs{\lambda_i}^p\le(CM\norm f_{\Tp})^p$.
+
+(ii) Part (i) for $\Phi(f)=\norm{Tf}_Y$ gives the estimate on $\Tp\cap\Tq$. If $p\le\min\{1,q,r\}$, the partial sums of the decomposition of a function in $\Tp$ belong to both spaces and converge in $\Tp$ by Theorem~\ref{thm:char}. Hence $\Tp\cap\Tq$ is dense in $\Tp$, and $T$ has a unique continuous extension, which is linear and satisfies the same estimate.
+\end{proof}
+\leannote{\lean{exists_approx}, \lean{extrapolation_from_atoms}, \lean{extension_from_atoms}}
+
+In (i) neither $p\le1$ nor $p\le r$ is needed. Part (i) applies to sublinear operators with values in $p$-normed lattices of functions, with $\Phi(f)=\norm{Tf}$. In the formal version of (ii) the space $Y$ is described by the subadditive function $\norm\cdot_Y^p$, and the elements of $\Tp$ are functions, not classes; the boundedness of $T$ implies that functions which agree almost everywhere have the same image.
+
+\section{The formal verification}\label{sec:lean}
+
+All numbered theorems, propositions, lemmas and corollaries are verified in Lean~4 (version 4.36.0) with Mathlib of the same version. No result from the literature is assumed, and the theorems depend only on the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}). The remarks are not formalised. The headline statements are \lean{atomic_decomposition}, \lean{tentNorm_equiv_atomicNorm}, \lean{memTent_iff_atomic}, \lean{finiteSynthesis_iff}, \lean{extrapolation_from_atoms} and \lean{extension_from_atoms}. Some conventions:
+
+\begin{itemize}
+\item All quasi-norms take values in $[0,\infty]$, so a statement cannot hold merely because a norm is undefined. The quasi-norm \lean{nrm} is given by the formula $(\int F^q\,d\mu)^{1/q}$, and by the essential supremum for $q=\infty$; it agrees with the one of Mathlib for measurable functions (\lean{nrm_eq_eLpNorm}).
+\item Measurability of $E$-valued functions is \texttt{AEStronglyMeasurable} with respect to Lebesgue measure on the half-space, and equalities of functions are understood almost everywhere there. The dimension satisfies $n\ge1$. The spaces of functions are \lean{tentSubmodule}.
+\item The atomic quasi-norm is an infimum in $[0,\infty]$, equal to $\infty$ if there is no representation. The equivalence of Theorem~\ref{thm:char} holds for all measurable functions, including those outside $\Tp$.
+\item The convergence of $\sum\lambda_ia_i$ almost everywhere is part of the notion of representation.
+\end{itemize}
+
+A numerical test of the stopping construction, the comparison constants and the examples of Theorem~\ref{thm:nec} for $n=m=1$ accompanies the library. It is not part of any proof.
+
+\subsection*{List of the remaining declarations}
+These are definitions and auxiliary statements, listed by module. The module \texttt{Characterisation} contains no further declarations.
+\begin{itemize}\raggedright
+\item \texttt{PowerNorms} (monotonicity, homogeneity, H\"older's inequality, restriction to sets, and sequences, for the quasi-norms \lean{nrm}): \lean{nrm_top}, \lean{nrm_of_ne_top}, \lean{nrm_rpow}, \lean{nrm_mono_ae}, \lean{nrm_mono}, \lean{nrm_congr_ae}, \lean{nrm_zero}, \lean{nrm_const_mul}, \lean{nrm_rpow_div}, \lean{nrm_tsum_le}, \lean{tsum_rpow_le}, \lean{nrm_le_nrm_mul}, \lean{nrm_restrict}, \lean{nrm_mono_measure}, \lean{le_nrm_of_le}, \lean{nrm_le_of_le}, \lean{exists_nrm_le}, \lean{nrm_count}, \lean{nrm_count_top}, \lean{le_nrm_count}, \lean{nrm_count_le}.
+\item \texttt{DyadicGeometry} (coordinates, volumes and generations of dyadic cubes, Whitney boxes and Whitney regions, and averages): \lean{Space}, \lean{cubeAt}, \lean{side_pos}, \lean{mem_carrier_iff}, \lean{mem_cubeAt}, \lean{cubeAt_eq_of_mem}, \lean{carrier_nonempty}, \lean{carrier_subset_near}, \lean{near_mono}, \lean{carrier_eq_preimage}, \lean{near_eq_preimage}, \lean{measurableSet_carrier}, \lean{measurableSet_near}, \lean{volume_carrier}, \lean{volume_carrier_ne_zero}, \lean{volume_carrier_ne_top}, \lean{avgMeasure}, \lean{avg}, \lean{ae_avgMeasure}, \lean{avg_le_of_subset}, \lean{avg_mono}, \lean{avg_congr}, \lean{avg_const_mul}, \lean{avg_const}, \lean{avg_eq_zero_iff}, \lean{whitneyRegion}, \lean{measurableSet_whitneyBox}, \lean{measurableSet_whitneyRegion}, \lean{volume_whitneyBox}, \lean{two_rpow_neg_lt_one}, \lean{volume_whitneyBox_ne_zero}, \lean{volume_whitneyBox_ne_top}, \lean{volume_ball_eq}, \lean{volume_unit_ball_ne_zero}, \lean{volume_unit_ball_ne_top}, \lean{volume_whitneyRegion}, \lean{side_rpow}, \lean{lower_eq}, \lean{exists_generation}, \lean{generation_unique}, \lean{pos_of_mem_whitneyBox}.
+\item \texttt{Stopping} (elementary properties of the functionals $S_E$, the constant $(1-2^{-p})^{-1}$, maximal cubes and Chebyshev's inequality): \lean{measurable_sq}, \lean{le_sq}, \lean{sq_mono}, \lean{layerC}, \lean{layerC_ne_top}, \lean{layerC_ne_zero}, \lean{two_zpow_ne_zero}, \lean{two_zpow_ne_top}, \lean{two_zpow_succ}, \lean{maxl_unique}, \lean{sum_maxl_le}, \lean{level_volume_le}.
+\item \texttt{Aperture} (monotonicity of the families $\mathcal F_k$ in the proof of Proposition~\ref{prop:aperture}): \lean{densityFam_antitone}.
+\item \texttt{TentSpaces} (the functionals $W_r$, $\mathcal A$ and the quasi-norm for functions with values in $[0,\infty]$, and their measurability): \lean{whitneyAvg}, \lean{weighted}, \lean{lusin}, \lean{tentNorm}, \lean{halfSpace}, \lean{measurableSet_halfSpace}, \lean{whitneyRegion_subset}, \lean{volume_whitneyRegion_ne_zero}, \lean{volume_whitneyRegion_ne_top}, \lean{whitneyAvg_congr}, \lean{lusin_congr}, \lean{tentNorm_congr}, \lean{lusin_mono}, \lean{tentNorm_mono}, \lean{lusin_const_mul}, \lean{tentNorm_const_mul}, \lean{nrm_smul_measure}, \lean{weightedAux}, \lean{weighted_eq_aux}, \lean{measurable_weightedAux}, \lean{aemeasurable_weighted}.
+\item \texttt{Comparison} (the geometric estimates in the proof of Proposition~\ref{prop:comparison}: neighbouring cubes, the subcubes of generation $n$, and the pieces $I\times Q'$ with the intervals $I'$): \lean{height}, \lean{height_pos}, \lean{weight_le}, \lean{cubeAt_side}, \lean{nbr}, \lean{mem_near_nbr}, \lean{abs_coord_le}, \lean{radius_le}, \lean{lt_radius}, \lean{whitneyRegion_subset_nbr}, \lean{nbr_generation}, \lean{volume_nbr_le}, \lean{sub}, \lean{side_sub}, \lean{sub_subset}, \lean{exists_mem_sub}, \lean{volume_sub}, \lean{dist_lt_of_mem_sub}, \lean{theta}, \lean{theta_pos}, \lean{theta_lt_one}, \lean{theta_sq}, \lean{timePiece}, \lean{timeObs}, \lean{window}, \lean{timeObs_subset}, \lean{window_disjoint}, \lean{window_subset}, \lean{piece_subset_region}, \lean{box_subset_pieces}, \lean{piece_subset_box}, \lean{volume_piece_ge}, \lean{volume_timeObs_ge}, \lean{volume_region_le}.
+\item \texttt{Atoms} (geometry of tents, homogeneity, the zero atom, and the triangle inequality for series): \lean{aemeasurable_lusin}, \lean{radius_le_of_ball_subset}, \lean{dist_lt_of_mem_tent}, \lean{volume_triple_ball}, \lean{nrm_lusin_le}, \lean{tentNormOf_smul}, \lean{isAtom_zero}, \lean{enorm_le_tsum}.
+\item \texttt{Decomposition} (corners of cubes, elementary properties of the coefficients, and the unions of Whitney boxes): \lean{corner}, \lean{coef_mono}, \lean{coef_eq_zero}, \lean{levelFam_antitone}, \lean{region}, \lean{measurableSet_region}, \lean{mem_region_iff}.
+\item \texttt{Necessity} (the unit cube, the sets $L_j$, the functions in the proof of Theorem~\ref{thm:nec}, and the intervals $I_i$): \lean{unitCube}, \lean{side_unitCube}, \lean{volume_unitCube}, \lean{slab}, \lean{measurableSet_slab}, \lean{mem_slab_iff}, \lean{coef_of_const}, \lean{exponent_le_of_bound}, \lean{layerFn}, \lean{layerFn_nonneg}, \lean{measurable_layerFn}, \lean{coef_layerFn}, \lean{enorm_sum_ofReal}, \lean{FiniteSynthesis.bound}, \lean{timePart}, \lean{timePart_subset}, \lean{exists_mem_timePart}.
+\item \texttt{Extrapolation} (the spaces $T^{p,q,r}_\beta$ as vector spaces): \lean{tentNormOf_add_rpow_le}, \lean{MemTent.add}, \lean{memTent_zero}, \lean{MemTent.smul}, \lean{MemTent.sub}, \lean{memTent_sum}, \lean{IsAtom.memTent}, \lean{tentNormOf_neg}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{Ame18} A. Amenta, \emph{Interpolation and embeddings of weighted tent spaces}, J. Fourier Anal. Appl. \textbf{24} (2018), no.~1, 108--140; arXiv:1509.05699.
+
+\bibitem{Asa18} K. Asami, \emph{Non-smooth decomposition of homogeneous Triebel--Lizorkin spaces with applications to the Marcinkiewicz integral}, in: \emph{The deepening of function spaces and its environment}, RIMS K\^oky\^uroku \textbf{2095} (2018), 1--6.
+
+\bibitem{ABH26} P. Auscher, S. Bechtel and L. Haardt, \emph{A new scale of function spaces characterizing homogeneous Besov spaces}, J. Fourier Anal. Appl. \textbf{32} (2026), no.~5, Paper No.~84; arXiv:2512.07399.
+
+\bibitem{AHLR26} P. Auscher, H. Hou, E. Lorist and A. Ros\'en, \emph{Form domination and tent space estimates for operators on the half-space}, preprint, arXiv:2609.29712 (2026).
+
+\bibitem{Bow05} M. Bownik, \emph{Boundedness of operators on Hardy spaces via atomic decompositions}, Proc. Amer. Math. Soc. \textbf{133} (2005), no.~12, 3535--3542.
+
+\bibitem{CMS85} R. R. Coifman, Y. Meyer and E. M. Stein, \emph{Some new function spaces and their applications to harmonic analysis}, J. Funct. Anal. \textbf{62} (1985), no.~2, 304--335.
+
+\bibitem{FJ90} M. Frazier and B. Jawerth, \emph{A discrete transform and decompositions of distribution spaces}, J. Funct. Anal. \textbf{93} (1990), no.~1, 34--170.
+
+\bibitem{Haa26} L. Haardt, \emph{A coherent theory of tent spaces and homogeneous Triebel--Lizorkin spaces}, preprint, arXiv:2602.20305 (2026).
+
+\bibitem{Hua16} Y. Huang, \emph{Weighted tent spaces with Whitney averages: factorization, interpolation and duality}, Math. Z. \textbf{282} (2016), no.~3--4, 913--933; arXiv:1303.5982.
+
+\bibitem{HR13} T. Hyt\"onen and A. Ros\'en, \emph{On the Carleson duality}, Ark. Mat. \textbf{51} (2013), no.~2, 293--313.
+
+\bibitem{Rus07} E. Russ, \emph{The atomic decomposition for tent spaces on spaces of homogeneous type}, in: CMA/AMSI Research Symposium ``Asymptotic Geometric Analysis, Harmonic Analysis, and Related Topics'', Proc. Centre Math. Appl. Austral. Nat. Univ. \textbf{42}, Canberra, 2007, 125--135.
+
+\end{thebibliography}
+
+\end{document}
